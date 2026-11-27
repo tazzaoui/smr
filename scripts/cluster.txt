@@ -1,0 +1,8 @@
+apt013.apt.emulab.net
+apt025.apt.emulab.net
+apt001.apt.emulab.net
+apt008.apt.emulab.net
+apt020.apt.emulab.net
+apt017.apt.emulab.net
+apt003.apt.emulab.net
+apt016.apt.emulab.net
