@@ -1,11 +1,13 @@
+# Folder with the saved profiles
+PROF ?= $(HOME)/research/data/smr/profiling
 SRC=leader follower
 OUT=leader.pdf follower.pdf
 
 all: $(SRC)
 
-$(SRC): %:%.txt
-	enscript -o $@.ps $@.txt
-	ps2pdf $@.ps $@.pdf
+$(SRC): %: $(PROF)/%.txt
+	enscript -o $(PROF)/$@.ps $<
+	ps2pdf $(PROF)/$@.ps $(PROF)/$@.pdf
 
 clean:
-	rm -f *.ps $(OUT)
+	rm -f $(addprefix $(PROF)/,$(SRC:%=%.ps) $(OUT))

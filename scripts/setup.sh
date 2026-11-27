@@ -6,7 +6,7 @@ source ./cluster.sh
 UPDATE_CMD="sudo apt update -y && sudo apt upgrade -y"
 DEPS_CMD="sudo apt install -y build-essential make rdma-core libibverbs-dev librdmacm-dev ibverbs-utils linux-tools-common linux-tools-generic"
 REBOOT_CMD="sudo reboot"
-SRC_DIR=$(realpath ../smr)
+SRC_DIR=$(realpath "$(dirname "${BASH_SOURCE[0]}")/..")
 
 # Run a remote command over SSH
 run_cmd() {
@@ -48,7 +48,7 @@ setup() {
 build() {
     local M=$1
     run_cmd $M "rm -rf ~/smr"
-    rsync -avz $(realpath ../smr) $M:~
+    rsync -avz $SRC_DIR $M:~
     run_cmd $M "make -C ~/smr clean all"
 }
 
