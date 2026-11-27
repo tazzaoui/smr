@@ -17,17 +17,17 @@ struct client_args {
 
 void *client_thread(void *arg) {
     char *buf;
+    int s, ret, sockfd;
     static int slot = 0;
     double start, elapsed;
     struct client_args *args = (struct client_args *)arg;
-    int s, ret, sockfd, num_requests = args->num_requests;
     struct sockaddr_in server_addr = {
         .sin_family = AF_INET,
         .sin_addr.s_addr = htonl(net_cfg[INITIAL_LEADER].v),
         .sin_port = htons(CLIENT_SERVICE_PORT)};
 
     SMR_LOG("Client thread %d: starting with %d requests", args->thread_id,
-            num_requests);
+            args->num_requests);
 
     if ((sockfd = socket(AF_INET, SOCK_STREAM, 0)) < 0) {
         perror("socket");
@@ -80,7 +80,7 @@ void *client_thread(void *arg) {
     }
 
     SMR_LOG("Client thread %d exited after completing %d requests",
-            args->thread_id, num_requests);
+            args->thread_id, args->num_requests);
 exit:
     free(buf);
 done:

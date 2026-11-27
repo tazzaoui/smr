@@ -62,7 +62,4 @@ int consensus_wait(struct consensus *n, uint8_t plane, size_t k);
 /* Free resources and close RDMA device */
 void consensus_destroy(struct consensus *);
 
-/* Print full log to a file */
-void consensus_dump_log(FILE *fp, struct consensus *);
-
 #endif /* CONSENSUS_H */

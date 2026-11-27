@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
 
@@ -17,6 +18,7 @@ struct client_args {
 void *handle_client(void *arg) {
     int ret = 0;
     char buf[SMR_MAX_BUF];
+    memset(buf, 0, sizeof(buf));
     struct client_args *args = (struct client_args *)arg;
     while (recv(args->fd, &buf, sizeof(buf), 0) == sizeof(buf)) {
         ret = consensus_propose(args->n, (unsigned char *)buf, SMR_MAX_BUF);
@@ -36,7 +38,6 @@ void *handle_client(void *arg) {
 
 int start_server(struct consensus *n) {
     int serverfd, fd, ret = 0, optval = 1;
-    uint16_t host_id = INITIAL_LEADER;
     struct sockaddr_in client_addr,
         server_addr = {.sin_family = AF_INET,
                        .sin_addr.s_addr = htonl(net_cfg[LEADER_NODE].v),
@@ -69,7 +70,7 @@ int start_server(struct consensus *n) {
         goto done;
     }
 
-    SMR_LOG("Node %d: Client service listening on %s:%d", host_id,
+    SMR_LOG("Node %d: Client service listening on %s:%d", LEADER_NODE,
             inet_ntoa(server_addr.sin_addr), CLIENT_SERVICE_PORT);
 
     threads = calloc(8, sizeof(pthread_t));

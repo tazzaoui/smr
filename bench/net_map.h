@@ -46,22 +46,21 @@ static const struct node_config net_cfg[] = {
         .ib_port = IB_PORT,
         .gid_index = GID_IDX,
     },
-
-        {
-            .ip = {7, 1, 10, 10},
-            .id = 5,
-            .tcp_port = TCP_PORT,
-            .ib_port = IB_PORT,
-            .gid_index = GID_IDX,
-        },
-        {
-            .ip = {8, 1, 10, 10},
-            .id = 6,
-            .tcp_port = TCP_PORT,
-            .ib_port = IB_PORT,
-            .gid_index = GID_IDX,
-        },
-        */
+    {
+        .ip = {7, 1, 10, 10},
+        .id = 5,
+        .tcp_port = TCP_PORT,
+        .ib_port = IB_PORT,
+        .gid_index = GID_IDX,
+    },
+    {
+        .ip = {8, 1, 10, 10},
+        .id = 6,
+        .tcp_port = TCP_PORT,
+        .ib_port = IB_PORT,
+        .gid_index = GID_IDX,
+    },
+    */
 };
 
 const int NPEERS = sizeof(net_cfg) / sizeof(net_cfg[0]);
